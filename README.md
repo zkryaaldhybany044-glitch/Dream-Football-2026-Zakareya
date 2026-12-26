@@ -1,60 +1,75 @@
-# Dream Football 2026 — Zakareya
+# دردشة الشبكة | Local Network Messenger
 
-لعبة كرة قدم ثلاثية الأبعاد للمتصفح والهواتف. هذه نسخة تجريبية متقدمة قابلة للتطوير، وليست لعبة تجارية بمستوى DLS26 حتى الآن.
+تطبيق مراسلة محلي لهواتف Android يعمل داخل شبكة Wi-Fi التي يديرها MikroTik Hotspot. لا يعتمد تشغيل المحادثات على الإنترنت الخارجي بعد تجهيز الخادم والتطبيق.
 
-## التشغيل
-- افتح الموقع المنشور عبر GitHub Pages أو افتح `index.html` من خادم محلي.
-- اضغط **ابدأ المباراة**.
-- الهاتف: عصا الحركة + تمرير + تسديد + بينية + افتكاك + تبديل لاعب + تبديل كاميرا.
-- الكمبيوتر: WASD أو الأسهم للحركة، Space للتسديد، X للتمرير، C لتبديل الكاميرا.
+## البنية
 
-## محتويات الإصدار
-- ملعب ثلاثي الأبعاد مع خطوط منطقة الجزاء والمرمى والشباك.
-- 22 لاعباً بأجسام بشرية إجرائية مفصلة (رأس، وجه مبسط، جسم، ذراعان، ساقان ومفاصل).
-- تحريك جري وحركة قدمين وذراعين، حمل الكرة، تمرير وتسديد وفيزياء ارتداد مبسطة.
-- ذكاء اصطناعي تموضعي للفريقين: ضغط، تغطية، دعم هجومي وتحرك حسب المركز.
-- حارسان يتحركان أفقياً ويتفاعلان مع التسديدات.
-- مدرجات ومقاعد وجمهور متعدد الألوان باستخدام InstancedMesh لتقليل كلفة الرسم.
-- احتفالية هدف تلقائية بحركة قفز ودوران وهبوط وفتح الذراعين مع ظهور SIUUUU.
-- واجهة لمس متجاوبة وثلاث زوايا كاميرا.
-- ملفات PWA للتثبيت على شاشة الهاتف، وخط سير GitHub Actions لنشر Pages.
+- **MikroTik RB1100:** إدارة Hotspot وDHCP والتوجيه وقواعد الجدار الناري.
+- **Mini PC:** خادم Ubuntu Server يعمل عليه Node.js وSocket.IO وقاعدة SQLite.
+- **Android:** تطبيق Kotlin وJetpack Compose للمحادثات العامة والخاصة.
+- **الاتصال:** Socket.IO عبر الشبكة المحلية.
 
-## النشر على GitHub Pages
-1. افتح **Settings → Pages** في المستودع.
-2. في **Build and deployment** اختر **GitHub Actions** كمصدر النشر.
-3. افتح **Actions** وتأكد من اكتمال سير العمل **Deploy Dream Football 2026**.
-4. سيكون الموقع على:
-   `https://zkryaaldhybany044-glitch.github.io/Dream-Football-2026-Zakareya/`
+> لا يشغّل RB1100 خادم Node.js. يلزم جهاز Mini PC أو حاسوب صغير يعمل باستمرار داخل الشبكة.
 
-## التثبيت على Android
-بعد نشر Pages وفتح اللعبة في Chrome، افتح قائمة المتصفح واختر **Install app** أو **Add to Home screen**. يحتاج تحميل Three.js إلى اتصال بالإنترنت عند تشغيل اللعبة؛ ملفات PWA تخزن غلاف التطبيق الأساسي فقط.
+## عنوان الخادم
 
-## تنزيل المشروع
-من GitHub اختر **Code → Download ZIP**، أو استخدم رابط أرشيف الفرع الرئيسي:
-`https://github.com/zkryaaldhybany044-glitch/Dream-Football-2026-Zakareya/archive/refs/heads/main.zip`
+العنوان الافتراضي في التطبيق هو `192.168.88.10:3000`. غيّره في:
+`android/app/src/main/java/com/localnet/messenger/ChatConfig.kt`
 
-## ملاحظات واقعية وحقوق
-- اللاعبون ممثلون بنماذج بشرية إجرائية ثلاثية الأبعاد، وليست وجوهاً فوتوغرافية أو مسحاً مطابقاً للاعبين الحقيقيين.
-- أسماء اللاعبين والتشكيلات أمثلة داخل النموذج وقد لا تعكس آخر قوائم الأندية.
-- الشعارات والأطقم والوجوه الرسمية تتطلب أصولاً مرخصة. لا تتضمن هذه النسخة أصول DLS أو صوراً رسمية.
-- الذكاء الاصطناعي والفيزياء والأنيميشن أنظمة أولية؛ لا تدّعي هذه النسخة محاكاة احترافية كاملة أو جودة DLS26.
-- المشروع تطبيق ويب/PWA وليس ملف APK أصلياً. يمكن تثبيته من المتصفح على Android بعد نشره.
+يجب اختيار عنوان ثابت غير مستخدم ومتوافق مع شبكة Hotspot الحقيقية. لا تفترض أن شبكة RB1100 لديك هي `192.168.88.0/24`.
 
+## تشغيل الخادم على Ubuntu Server
 
-## Android APK
-يوفر المستودع مشروع Android بسيطاً يفتح نسخة اللعبة المنشورة في وضع أفقي، مع دعم اللمس وإبقاء الشاشة مضاءة.
+يتطلب Node.js 20 أو أحدث.
 
-- ملف APK المتوقع بعد نجاح البناء: [DF26-Android.apk](https://github.com/zkryaaldhybany044-glitch/Dream-Football-2026-Zakareya/releases/download/df26-android-v1.0.0/DF26-Android.apk)
-- صفحة الإصدارات: https://github.com/zkryaaldhybany044-glitch/Dream-Football-2026-Zakareya/releases
-- سجل بناء APK: https://github.com/zkryaaldhybany044-glitch/Dream-Football-2026-Zakareya/actions/workflows/android-apk.yml
+```bash
+cd server
+npm install
+cp .env.example .env
+npm test
+npm start
+```
 
-يُبنى APK تلقائياً بواسطة GitHub Actions عند تحديث ملفات Android أو عبر تشغيل workflow يدوياً. إذا لم يظهر ملف APK في صفحة الإصدار بعد، انتظر حتى تنتهي مهمة **Build Dream Football Android APK** بنجاح.
+اختبر من جهاز متصل بالشبكة:
+`http://192.168.88.10:3000/health`
 
-**مهم:** هذا APK تجريبي من نوع WebView، وليس لعبة Android أصلية بالكامل؛ يحتاج اتصال إنترنت، كما يجب أن يكون موقع GitHub Pages للعبة منشوراً حتى يفتح محتوى اللعبة. ملف APK مبني بنمط debug للتجربة والتثبيت المباشر، وليس إصداراً موقعاً بمفتاح نشر تجاري لمتجر Google Play.
+تُنشأ قاعدة البيانات تلقائياً في `server/data/chat.sqlite`.
 
+## بناء تطبيق Android
 
-## Android Offline APK
+افتح مجلد `android/` في Android Studio ثم نفّذ Gradle Sync وشغّل التطبيق على هاتف Android متصل بالشبكة نفسها.
 
-The Android APK build packages the game HTML and the pinned Three.js module (three@0.170.0) into the APK assets. The Android app opens the bundled local page, so gameplay does not depend on GitHub Pages or an internet connection after installation. The GitHub Actions build downloads Three.js while building the APK; this is a build-time dependency only.
+للبناء من سطر الأوامر بعد تثبيت JDK 17 وAndroid SDK وGradle 8.9:
 
-The APK produced by this workflow is debug-signed for testing and is not a Play Store production-signed release. Download the latest APK from the GitHub Releases page.
+```bash
+cd android
+gradle --no-daemon assembleDebug
+```
+
+ملف APK:
+`android/app/build/outputs/apk/debug/app-debug.apk`
+
+كما يبني GitHub Actions ملف APK تلقائياً ويرفعه كـ Artifact عند كل Push أو Pull Request.
+
+## ربط MikroTik RB1100
+
+راجع `docs/mikrotik.md` قبل تعديل الراوتر. يجب أولاً فحص عناوين IP وواجهات Bridge/VLAN ومجموعات Hotspot.
+
+- اسمح للزبائن بالاتصال بعنوان خادم المراسلة والمنفذ المطلوب فقط.
+- احتفظ بعزل العملاء؛ لا تفتح اتصالاً مباشراً بين هواتف الزبائن.
+- إذا كان المطلوب أن يعمل التطبيق قبل تسجيل الدخول إلى Hotspot، أضف استثناء Walled Garden ضيقاً إلى عنوان الخادم فقط.
+- لا تفتح المنفذ 3000 على الإنترنت العام.
+
+## ميزات النسخة الأولى
+
+- تسجيل محلي باسم مستخدم ومعرّف جهاز عشوائي محفوظ على الهاتف.
+- قائمة المستخدمين المتصلين.
+- غرفة محادثة عامة.
+- محادثات خاصة مع المستخدمين المسجلين.
+- حفظ آخر 100 رسالة لكل سجل محادثة في SQLite.
+- اكتشاف انقطاع الاتصال وإعادة الاتصال بواسطة Socket.IO.
+
+## حدود النسخة الحالية
+
+هذه نسخة MVP أولية وليست نظاماً إنتاجياً مكتملاً. تسجيل الاسم لا يثبت أن المستخدم مالك كرت Hotspot، كما أن التشفير الطرفي E2E ولوحة الإدارة ومزامنة الحسابات وحماية المشرف لم تُنفّذ بعد. قبل التشغيل العام أضف HTTPS/WSS، ومصادقة مرتبطة بجلسة Hotspot أو API آمن، وسياسة احتفاظ بالرسائل ونسخاً احتياطياً.
+
