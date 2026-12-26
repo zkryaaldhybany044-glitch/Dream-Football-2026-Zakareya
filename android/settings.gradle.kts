@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "DreamFootball2026"
+rootProject.name = "LocalMessenger"
 include(":app")
